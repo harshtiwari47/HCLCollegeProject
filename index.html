@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <meta name="description" content="Explore four years of Sample Superstore sales, profit, products, and regions." />
+    <title>Northstar — Sales intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=20261213" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="Northstar home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.8 19 13l10.2 3-10.2 3L16 29.2 13 19 2.8 16 13 13 16 2.8Z"/><circle cx="16" cy="16" r="2.4"/></svg></span>
+          <span class="brand-name">northstar<span>.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+          <a class="nav-item" href="#performance"><span class="nav-icon">⌁</span>Performance</a>
+          <a class="nav-item" href="#products"><span class="nav-icon">▤</span>Products</a>
+          <a class="nav-item" href="#regions"><span class="nav-icon">◎</span>Regions</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-dot"></span>
+            <div><strong>Dataset ready</strong><small>4 years · 9,994 records</small></div>
+          </div>
+          <div class="profile"><div class="avatar">SS</div><div class="profile-copy"><strong>Sample Superstore</strong><small>Retail workspace</small></div><span class="profile-menu">···</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Sales overview</strong></div>
+          <div class="topbar-right"><span class="period-pill"><span class="live-dot"></span><span id="period-label">2014 — 2017</span></span><button class="icon-button" id="export-button" aria-label="Export current view" title="Export current view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg></button><button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button></div>
+        </header>
+
+        <section class="page-intro">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>RETAIL PERFORMANCE</div><h1>Sales overview<span class="title-period"> / 2014–2017</span></h1><p>Four years of performance, in one clear view.</p></div>
+          <div class="filter-wrap">
+            <label class="filter-control"><span>YEAR</span><select id="year-filter" aria-label="Filter by year"><option value="all">All years</option></select></label>
+            <label class="filter-control"><span>REGION</span><select id="region-filter" aria-label="Filter by region"><option value="all">All regions</option></select></label>
+            <label class="filter-control"><span>CATEGORY</span><select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select></label>
+            <label class="filter-control"><span>SEGMENT</span><select id="segment-filter" aria-label="Filter by segment"><option value="all">All segments</option></select></label>
+            <button class="reset-button" id="reset-filters" title="Reset all filters" aria-label="Reset all filters">↺</button>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Key performance indicators">
+          <article class="kpi-card featured"><div class="kpi-top"><span>Total sales</span><span class="kpi-icon sales-icon">↗</span></div><div class="kpi-value" id="kpi-sales">—</div><div class="kpi-foot"><span class="mini-bar sales-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Gross revenue</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Total profit</span><span class="kpi-icon profit-icon">✳</span></div><div class="kpi-value" id="kpi-profit">—</div><div class="kpi-foot"><span class="kpi-accent" id="kpi-margin">—</span><span>profit margin</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Orders</span><span class="kpi-icon orders-icon">⌑</span></div><div class="kpi-value" id="kpi-orders">—</div><div class="kpi-foot"><span class="kpi-accent muted-accent" id="kpi-aov">—</span><span>average order value</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Units sold</span><span class="kpi-icon units-icon">▦</span></div><div class="kpi-value" id="kpi-units">—</div><div class="kpi-foot"><span class="kpi-accent muted-accent" id="kpi-records">—</span><span>line items</span></div></article>
+        </section>
+
+        <section class="chart-grid" id="performance" aria-label="Performance charts">
+          <article class="panel trend-panel">
+            <div class="panel-header"><div><div class="panel-kicker">OVER TIME</div><h2>Sales &amp; profit trend</h2></div><div class="chart-legend"><span><i class="legend-dot sales-dot"></i>Sales</span><span><i class="legend-dot profit-dot"></i>Profit</span></div></div>
+            <div class="trend-summary"><strong id="trend-highlight">—</strong><span id="trend-label">Monthly sales</span></div>
+            <div class="chart-holder trend-holder" id="trend-chart" role="img" aria-label="Monthly sales and profit trend"></div>
+            <div class="chart-footer"><span>Monthly performance</span><span>USD <i class="footer-dash"></i></span></div>
+          </article>
+          <article class="panel category-panel">
+            <div class="panel-header"><div><div class="panel-kicker">REVENUE MIX</div><h2>Sales by category</h2></div><button class="more-button" aria-label="Category details">···</button></div>
+            <div class="category-chart-area"><div id="category-chart" class="chart-holder donut-holder" role="img" aria-label="Sales share by category"></div><div class="donut-center"><strong id="category-total">—</strong><span>total sales</span></div></div>
+            <div class="category-legend" id="category-legend"></div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel region-panel" id="regions">
+            <div class="panel-header"><div><div class="panel-kicker">GEOGRAPHY</div><h2>Regional performance</h2></div><span class="panel-unit">SALES · USD</span></div>
+            <div id="region-chart" class="chart-holder region-chart" role="img" aria-label="Sales by region"></div>
+          </article>
+          <article class="panel products-panel" id="products">
+            <div class="panel-header"><div><div class="panel-kicker">PRODUCT LEADERS</div><h2>Top products</h2></div><span class="sort-tag">BY SALES <span>↓</span></span></div>
+            <div class="product-list" id="product-list"></div>
+            <div class="panel-footer"><span id="product-count">—</span><span>Showing top 5 <span class="footer-arrow">→</span></span></div>
+          </article>
+        </section>
+
+        <section class="panel detail-panel" id="product-detail">
+          <div class="panel-header detail-header"><div><div class="panel-kicker">PRODUCT SPOTLIGHT</div><h2 id="selected-product-name">Select a product</h2></div><label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Find a product" aria-label="Find a product" autocomplete="off" /><kbd>/</kbd></label></div>
+          <div class="detail-content"><div class="detail-info"><span class="detail-category" id="selected-product-category">PRODUCT DETAIL</span><p id="selected-product-subcategory">Choose a product above to inspect its performance.</p><div class="detail-stats"><div><span>SALES</span><strong id="selected-product-sales">—</strong></div><div><span>PROFIT</span><strong id="selected-product-profit">—</strong></div><div><span>UNITS</span><strong id="selected-product-units">—</strong></div></div></div><div class="detail-chart-wrap"><div class="detail-chart-label">MONTHLY SALES</div><div class="chart-holder detail-chart" id="detail-chart" role="img" aria-label="Selected product monthly sales"></div></div></div>
+        </section>
+        <footer class="page-footer"><span>Northstar <b>·</b> Sales intelligence</span><span>Sample Superstore dataset <b>·</b> 2014–2017</span></footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js?v=20261213" defer></script>
+  </body>
+</html>

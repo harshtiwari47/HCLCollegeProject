@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.inspect/
+.DS_Store
+
+tmp/
+server.log
+server-error.log
