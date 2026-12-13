@@ -12,6 +12,10 @@ python serve.py
 
 Then open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
+## Published website
+
+GitHub Pages deployment runs from the `main` branch. Once Pages is enabled with the GitHub Actions source, the dashboard is available at [https://harshtiwari47.github.io/HCLCollegeProject/](https://harshtiwari47.github.io/HCLCollegeProject/).
+
 ## Refresh dashboard data
 
 The compact dashboard dataset is included in `data/sales.json`. To rebuild it from the workbook:

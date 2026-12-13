@@ -1,4 +1,4 @@
-const DATA_URL="/data/sales.json";
+const DATA_URL="./data/sales.json";
 const COLORS={Technology:"#214f42","Office Supplies":"#75a28b",Furniture:"#d5a174",Other:"#9daaa0"};
 const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
 const money2=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2});
